@@ -1,0 +1,19 @@
+# justfile
+default:
+    @just --list
+
+# Maven 安静模式跑单测并使用 rtk 压缩输出
+test-mvn *ARGS:
+    mvn -q test {{ARGS}} 2>&1 | rtk --max-lines 50
+
+# Gradle 安静模式跑单测并过滤无用日志
+test-gradle *ARGS:
+    ./gradlew test --console=plain --quiet {{ARGS}} 2>&1 | rtk --max-lines 50
+
+# 一键运行 Hurl 接口回归
+smoke ENV="local":
+    hurl --test --variables-file hurl/env.{{ENV}} hurl/smoke.hurl
+
+# 清理非受控本地产物
+clean:
+    rm -rf target build .gradle-cache

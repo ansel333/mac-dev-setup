@@ -1,0 +1,13 @@
+[tools]
+"aqua:martinvonz/jj" = "latest"
+"aqua:Wilfred/difftastic" = "latest"
+"aqua:ast-grep/ast-grep" = "latest"
+"aqua:casey/just" = "latest"
+"aqua:Orange-OpenSource/hurl" = "latest"
+"aqua:sharkdp/bat" = "latest"
+"aqua:eza-community/eza" = "latest"
+
+[settings]
+legacy_version_file = false
+experimental = true
+jobs = 4

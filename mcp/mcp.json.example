@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "probe-stdio": {
+      "command": "bun",
+      "args": ["run", "${workspaceFolder}/mcp/probe-stdio.ts"],
+      "env": {}
+    }
+  }
+}
